@@ -1,0 +1,62 @@
+@if (result(); as r) {
+  <div class="card p-4 text-center">
+    <div class="text-success fs-1">&#10003;</div>
+    <h5>{{ r.amount | currency: 'INR' }} added to your wallet</h5>
+    <p class="text-muted small mb-3">Payment ID: {{ r.gatewayPaymentId }}</p>
+    <div class="bg-light rounded p-3 mb-3">
+      <div class="text-muted small">New balance</div>
+      <div class="fs-4 fw-semibold">{{ r.walletBalance | currency: 'INR' }}</div>
+    </div>
+    <a routerLink="/dashboard" class="btn btn-primary">Back to home</a>
+  </div>
+} @else {
+  <div class="card p-4">
+    <h5 class="mb-3">Add money to wallet</h5>
+
+    @if (error()) {
+      <div class="alert alert-danger py-2">{{ error() }}</div>
+    }
+    @if (info()) {
+      <div class="alert alert-info py-2">{{ info() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="pay()">
+      <label class="form-label" for="amount">Amount</label>
+      <div class="input-group">
+        <span class="input-group-text">&#8377;</span>
+        <input id="amount" type="number" class="form-control" formControlName="amount"
+          [class.is-invalid]="form.controls.amount.touched && form.controls.amount.invalid" />
+      </div>
+      @if (form.controls.amount.touched && form.controls.amount.invalid) {
+        <div class="text-danger small mt-1">Enter an amount between {{ minTopup }} and {{ maxTopup }}</div>
+      }
+
+      <div class="d-flex gap-2 mt-2">
+        @for (quick of quickAmounts; track quick) {
+          <button type="button" class="btn btn-sm btn-outline-secondary" (click)="setAmount(quick)">
+            + {{ quick }}
+          </button>
+        }
+      </div>
+
+      <label class="form-label mt-4">Pay using</label>
+      <div class="d-flex gap-2">
+        <div class="card p-3 flex-fill gateway-option" [class.active]="form.controls.gateway.value === 'RAZORPAY'"
+          (click)="selectGateway('RAZORPAY')">
+          <div class="fw-semibold">Razorpay</div>
+          <small class="text-muted">Card, UPI, netbanking</small>
+        </div>
+        <div class="card p-3 flex-fill gateway-option" [class.active]="form.controls.gateway.value === 'STRIPE'"
+          (click)="selectGateway('STRIPE')">
+          <div class="fw-semibold">Stripe</div>
+          <small class="text-muted">International cards</small>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 mt-4" [disabled]="loading()">
+        {{ loading() ? 'Please wait...' : 'Proceed to pay ' + (form.controls.amount.value | currency: 'INR') }}
+      </button>
+      <p class="text-muted small text-center mt-2 mb-0">Test mode: no real money is charged</p>
+    </form>
+  </div>
+}
