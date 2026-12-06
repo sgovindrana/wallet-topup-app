@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: wallet-service
+  datasource:
+    url: jdbc:h2:mem:walletdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+  wallet:
+    min-topup: 100
+    max-topup: 100000
+
+payment:
+  currency: INR
+  razorpay:
+    key-id: ${RAZORPAY_KEY_ID:rzp_test_replace_me}
+    key-secret: ${RAZORPAY_KEY_SECRET:replace_me}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:replace_me}
+  stripe:
+    secret-key: ${STRIPE_SECRET_KEY:sk_test_replace_me}
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_replace_me}
+    # Stripe replaces {CHECKOUT_SESSION_ID} with the real session id on redirect
+    success-url: http://localhost:4200/payment/stripe/success?session_id={CHECKOUT_SESSION_ID}
+    cancel-url: http://localhost:4200/add-money?cancelled=true
+
+logging:
+  level:
+    com.govind.wallet: DEBUG
