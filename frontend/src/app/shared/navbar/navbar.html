@@ -1,0 +1,22 @@
+<nav class="navbar navbar-expand bg-white border-bottom">
+  <div class="container" style="max-width: 760px">
+    <a class="navbar-brand fw-semibold" routerLink="/dashboard">MyWallet</a>
+
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/transactions" routerLinkActive="active">History</a>
+      </li>
+    </ul>
+
+    @if (users().length) {
+      <select class="form-select form-select-sm w-auto" title="Demo user" (change)="onUserChange($event)">
+        @for (user of users(); track user.id) {
+          <option [value]="user.id" [selected]="user.id === session.userId()">{{ user.name }}</option>
+        }
+      </select>
+    }
+  </div>
+</nav>

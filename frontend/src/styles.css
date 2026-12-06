@@ -1,0 +1,28 @@
+body {
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 560px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.balance {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.gateway-option {
+  cursor: pointer;
+}
+
+.gateway-option.active {
+  border-color: #0d6efd;
+  background-color: #f0f6ff;
+}
