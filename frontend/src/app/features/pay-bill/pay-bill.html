@@ -1,0 +1,46 @@
+<div class="card p-4">
+  <div class="d-flex justify-content-between align-items-baseline mb-3">
+    <h5 class="mb-0">Pay bill</h5>
+    <small class="text-muted">Balance: {{ (wallet()?.balance ?? 0) | currency: 'INR' }}</small>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger py-2">{{ error() }}</div>
+  }
+  @if (success()) {
+    <div class="alert alert-success py-2">{{ success() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="pay()">
+    <div class="mb-3">
+      <label class="form-label" for="billType">Biller</label>
+      <select id="billType" class="form-select" formControlName="billType">
+        @for (bill of billTypes; track bill.value) {
+          <option [value]="bill.value">{{ bill.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="account">{{ accountHint }}</label>
+      <input id="account" type="text" class="form-control" formControlName="accountNumber"
+        [class.is-invalid]="form.controls.accountNumber.touched && form.controls.accountNumber.invalid" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="amount">Amount</label>
+      <div class="input-group">
+        <span class="input-group-text">&#8377;</span>
+        <input id="amount" type="number" class="form-control" formControlName="amount"
+          [class.is-invalid]="form.controls.amount.touched && form.controls.amount.invalid" />
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100" [disabled]="loading()">
+      {{ loading() ? 'Paying...' : 'Pay from wallet' }}
+    </button>
+    <p class="text-muted small text-center mt-2 mb-0">Demo billers, no real recharge is done</p>
+  </form>
+
+  <a routerLink="/dashboard" class="d-block text-center small mt-3">Back to home</a>
+</div>

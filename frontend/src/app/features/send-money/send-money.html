@@ -1,0 +1,53 @@
+<div class="card p-4">
+  <div class="d-flex justify-content-between align-items-baseline mb-3">
+    <h5 class="mb-0">Send money</h5>
+    <small class="text-muted">Balance: {{ (wallet()?.balance ?? 0) | currency: 'INR' }}</small>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger py-2">{{ error() }}</div>
+  }
+  @if (success()) {
+    <div class="alert alert-success py-2">{{ success() }}</div>
+  }
+
+  @if (contacts().length) {
+    <div class="mb-3">
+      <small class="text-muted d-block mb-1">Contacts</small>
+      @for (contact of contacts(); track contact.id) {
+        <button type="button" class="btn btn-sm btn-outline-primary me-2" (click)="pickContact(contact.email)">
+          {{ contact.name }}
+        </button>
+      }
+    </div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="send()">
+    <div class="mb-3">
+      <label class="form-label" for="receiver">Receiver email</label>
+      <input id="receiver" type="email" class="form-control" formControlName="receiverEmail"
+        placeholder="rahul@mywallet.com"
+        [class.is-invalid]="form.controls.receiverEmail.touched && form.controls.receiverEmail.invalid" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="amount">Amount</label>
+      <div class="input-group">
+        <span class="input-group-text">&#8377;</span>
+        <input id="amount" type="number" class="form-control" formControlName="amount"
+          [class.is-invalid]="form.controls.amount.touched && form.controls.amount.invalid" />
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="note">Note (optional)</label>
+      <input id="note" type="text" class="form-control" formControlName="note" placeholder="Lunch" />
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100" [disabled]="loading()">
+      {{ loading() ? 'Sending...' : 'Send' }}
+    </button>
+  </form>
+
+  <a routerLink="/dashboard" class="d-block text-center small mt-3">Back to home</a>
+</div>
